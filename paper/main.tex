@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\s}{\sigma}\newcommand{\la}{\lambda}\newcommand{\al}{\alpha}\newcommand{\g}{\gamma}\newcommand{\rs}{r_*}\newcommand{\ta}{\tau}\newcommand{\ep}{\varepsilon}
+\newcommand{\Qe}{Q_{\mathrm e}}
+\emergencystretch=1.5em
+\title{When does one multipole decide\\ the stability of a black hole?}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 30 December 2026. Not peer reviewed.}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+The stability of a static black hole is often tested with the lowest multipole $l=2$. We ask when this is enough. For neutral ghost-free holes of Lovelock gravity in $D$ dimensions, between an event horizon and a cosmological horizon, we prove: the number of growing scalar modes never increases with $l$ if and only if $1/T$ is a convex function of the radius, where $T$ is the function of Takahashi and Soda. In other words, the squared speed of scalar-type gravitons must not be negative. The growing multipoles are then $2,3,\dots,L$, or none. The proof uses a static equation in which $l(l+D-3)$ multiplies this squared speed and nothing else. With electric charge the statement is false. In Gauss--Bonnet gravity, $D=7$, with negative coupling and negative cosmological constant, there are holes with $Q^2$ up to four percent below the extremal value for which $T$ and $1/T$ are convex, no mode with $l=2$ grows, and a mode with $l=9$ grows. In a second example the multipoles $2$ to $5$ do not grow and $l=6$ does, and for large holes the first multipole that violates the near-horizon bound is as large as we like. A cubic example is asymptotically flat. The charged examples are proved with interval arithmetic, by two programs. \emph{Limits:} single modes of the linearised equations; the master equations are cited; we have no exact criterion for charged holes.
+\end{abstract}
+
+\section{Introduction}
+\subsection{The question}
+A perturbation of a static black hole with a round horizon splits into spherical harmonics. For each multipole number $l$ one has to decide whether a solution grows exponentially in time. There are infinitely many $l$, and in practice one computes $l=2$, perhaps $l=3$ and $4$, and the limit $l\to\infty$. When is this enough?
+
+In Einstein gravity without charge the question does not arise: Kodama and Ishibashi \cite{KI} reduced the perturbations to master equations, and no mode grows \cite{KI,C0}. In Lovelock gravity, the theories with field equations of second order, instabilities occur at both ends of the list of multipoles. Dotti and Gleiser \cite{DG,GD} found that small Gauss--Bonnet holes are unstable. Takahashi and Soda \cite{TS3,TS4} derived the master equations for every Lovelock theory in terms of one function $T(r)$ and showed that scalar modes of large $l$ grow if $1/T$ is not convex outside the horizon. For a positive cosmological constant $\Lambda$, Cuyubamba, Konoplya and Zhidenko \cite{CKZ} found a growing mode with $l=2$ that this test does not see. In \cite{C3} we proved that for neutral holes with $\Lambda>0$ these two tests are complete: no mode grows if and only if $T$ and $1/T$ are convex and no scalar mode with $l=2$ grows.
+
+Here we give the reason in a sharper form (Theorem~\ref{A}): the number $N_l$ of growing scalar modes is a nonincreasing function of $l$ exactly when $1/T$ is convex. We then show that nothing of this kind holds with charge (Theorems~\ref{main} and~\ref{table}).
+
+\subsection{Setting}\label{set}
+Let $n=D-2\ge3$. The metric is
+\begin{equation}\label{metric}ds^2=-f\,dt^2+\frac{dr^2}f+r^2d\Omega_n^2,\quad f=1-r^2\psi(r),\quad W(\psi)=\frac{\mu}{r^{n+1}}-\frac{Q^2}{r^{2n}},\quad T=r^{n-1}W'(\psi).\end{equation}
+$W$ is the polynomial of the theory, of degree at most $\frac{D-1}2$: $W=\psi-\la$ in Einstein gravity, $W=\psi+\al\psi^2-\la$ in Gauss--Bonnet gravity, $\la=\frac{2\Lambda}{n(n+1)}$, and $W=\psi+a_2\psi^2+a_3\psi^3-\la$ in cubic Lovelock gravity ($D\ge7$). (With $\al_{\mathrm{GB}}$ the coefficient of the Gauss--Bonnet density next to $R$, $\al=(D-3)(D-4)\al_{\mathrm{GB}}$.) $Q$ is an electric charge with the Maxwell action. For $l\ge2$ put $\g=l(l+n-1)$, $m=\g-n$, and
+\begin{equation}\label{not}X=\frac{n\bigl[(n+1)\mu-2nQ^2r^{1-n}\bigr]}{2T},\qquad H=m+X,\qquad \ta=\frac{rT'}T,\qquad \rho=\frac{r(2T'^2-TT'')}{TT'} .\end{equation}
+The absence of ghosts is $T'>0$ \cite{TS4}. Then $\rho=r\,(1/T)''/|(1/T)'|$, so $1/T$ is convex if and only if $\rho\ge0$, and $T$ is convex if and only if $\rho\le2\ta$. In terms of the effective squared speed $c_S$ of scalar-type gravitons, introduced by Reall, Tanahashi and Way \cite{RTW} (see also \cite{GVR}), $\rho=n\,c_S$. In Einstein gravity without charge $\rho=n$.
+
+A \emph{growing mode} is an eigenfunction with eigenvalue $-\s^2<0$ of the operator $-\frac{d^2}{d\rs^2}+V$ of the master equation for one harmonic, $d\rs=dr/f$; it depends on time like $e^{\s t}$. For the neutral holes of Theorem~\ref{A} this is the same as a growing mode that is smooth at the future horizons \cite{C3}. $N_l$ is the number of these eigenvalues for the scalar type. Modes with $l=0,1$ are not considered; with charge there is one electromagnetic mode with $l=1$, which we do not treat.
+
+\section{Neutral holes}
+In this section $Q=0$, and there are two horizons:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(H1)] $f>0$ on $(r_h,r_c)$, $f(r_h)=f(r_c)=0$, $f'(r_h)>0>f'(r_c)$, and $W'(\psi)>0$ on $[r_h,r_c]$;
+\item[(H2)] $T'>0$ on $[r_h,r_c]$.
+\end{itemize}
+They imply $\mu>0$ \cite[Lemma~1]{C3}, so $X>0$ and $H>0$.
+\begin{theorem}\label{A} Assume \emph{(H1)}, \emph{(H2)}, $Q=0$, $D\ge5$. Every $N_l$ is finite.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(a)] If $1/T$ is convex on $[r_h,r_c]$, then $N_2\ge N_3\ge N_4\ge\cdots$.
+\item[(b)] If $1/T$ is not convex on $[r_h,r_c]$, then $N_l\to\infty$ as $l\to\infty$.
+\end{enumerate}
+So $N_l$ is a nonincreasing function of $l$ if and only if $1/T$ is convex, that is, if and only if $c_S\ge0$ between the horizons.\end{theorem}
+\begin{corollary}\label{Acor} Under the same hypotheses:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(i)] If $1/T$ is convex, the growing scalar multipoles are $2,3,\dots,L$ for some $L$, or there are none.
+\item[(ii)] \cite[Theorem~2]{C3} No mode of any type grows if and only if $T$ and $1/T$ are convex and no scalar mode with $l=2$ grows.
+\end{enumerate}\end{corollary}
+\begin{proof}(i) is (a), since every $N_l$ is finite and $N_l=0$ implies $N_{l+1}=0$; if $N_l>0$ for all $l$, read $L=\infty$. For (ii): vector modes never grow, and no tensor mode grows if and only if $T$ is convex (\cite{TS4}; for two horizons \cite[Theorem~1]{C3}). Use Theorem~\ref{A} for the scalar type.\end{proof}
+\begin{corollary}[Gauss--Bonnet gravity]\label{GB} Let $W=\psi+\al\psi^2-\la$, $\al\ne0$, $\la>0$, on the branch with an Einstein limit. If $D\ge6$, or if $D=5$ and $\al<0$, then $N_2\ge N_3\ge\cdots$ for every hole with \emph{(H1)}, \emph{(H2)}. If $D=5$ and $\al>0$, this holds if and only if $4\al\mu\le(1+4\al\la)\,r_h^4$.\end{corollary}
+\begin{proof} $W'^2=A_0+u$ with $A_0=1+4\al\la$, $u=4\al\mu r^{-n-1}$; if $\al<0$, then $u<0$ and $A_0>0$ as well. Let $t=\frac{(n+1)u}{2(A_0+u)}$. Then $\ta=n-1-t$ and $rt'=-t(n+1-2t)$, and with $r\ta'=\ta(1-\rho+\ta)$
+\begin{equation}\label{gbrho}\rho\ta=n(n-1)-3nt+3t^2 .\end{equation}
+The discriminant is $3n(4-n)$, so $\rho\ge0$ for $n\ge4$. For $n=3$ the right side is $3(t-1)(t-2)$. If $\al<0$, then $t<0$ and it is positive. If $\al>0$, then $0<t<2$, and $t$ decreases with $r$; so $\rho\ge0$ on $[r_h,r_c]$ if and only if $t(r_h)\le1$, that is $u(r_h)\le A_0$.\end{proof}
+\noindent\emph{Known cases.} (1) Cuyubamba, Konoplya and Zhidenko \cite{CKZ} drew the unstable region of Gauss--Bonnet--de~Sitter holes in $D=5$ and $6$ from $l=2$ and large $l$. By Corollary~\ref{GB}, in $D\ge6$ no higher scalar multipole grows where $l=2$ does not. (2) The condition cannot be dropped: in $D=5$, $r_h/r_c=0.3$, $\al/r_h^2=0.3445$, in floating point $l=3$ grows and $l=2$ does not \cite{C3}. Here $4\al\mu>(1+4\al\la)r_h^4$. (3) \emph{One horizon.} For $\Lambda\le0$ (not extremal, asymptotically flat or anti-de~Sitter) \cite{C1} shows that no scalar mode grows if $1/T$ is convex, and the proof of (b) below does not use the second horizon. So the equivalence holds there too, with $N_l=0$ for all $l$ in case (a).
+
+\subsection{The static equation}
+We write a dot for $r\,d/dr$. For $Q=0$ let
+\[\ep=1-\frac Xn,\qquad G=\frac{T'}{T^2},\qquad c=2XT=n(n+1)\mu .\]
+From \eqref{metric} one gets the relations \cite[(7)]{C3}
+\begin{equation}\label{rel}\dot f=2(f-\ep),\quad \dot\ep=\ta(1-\ep),\quad \dot X=\dot H=-\ta X,\quad \dot\ta=\ta(1-\rho+\ta),\quad \dot G=-\rho\,G .\end{equation}
+With $\Psi=u\,\frac{r\sqrt{T'}}{HT}$ the scalar master equation of Takahashi and Soda is \cite[(8)]{C3}
+\begin{equation}\label{ueq}(fr^2g\,u')'=-\frac\g n\,rg'\,u+\s^2\frac{r^2g}f\,u,\qquad g=\frac G{H^2} .\end{equation}
+Let $\s=0$ and $v=f\dot u$. Define functions that do not contain $\g$,
+\begin{equation}\label{bdef}\beta=-\frac{2\ep}{cr}\Bigl(1-\frac\ep f\Bigr),\qquad b=\beta+\frac Gn,\qquad E=\frac{b^2}{fG},\end{equation}
+and the variable
+\begin{equation}\label{ydef}y=\frac G{H^2}\Bigl(v+\frac\g n\,u\Bigr)+\frac\beta H\,u .\end{equation}
+\begin{lemma}\label{sys} On static solutions, with $A=\frac{bH}{fG}+\frac\ep f-1$,
+\begin{equation}\label{first}\dot y=A\,y-E\,u,\qquad \dot u=\frac{H^2}{fG}\,y-(A+1)\,u ,\end{equation}
+and, where $b\ne0$,
+\begin{equation}\label{second}\ddot y+\Bigl(1-\frac{\dot E}E\Bigr)\dot y=\Bigl[a_0(r)+\frac{\g\,\rho}{n\,f}\Bigr]y ,\end{equation}
+where $a_0(r)$ does not depend on $\g$.\end{lemma}
+\begin{proof} \eqref{ueq} says $\dot u=v/f$, $\dot v=(q-1)v+\frac\g n qu$ with $q=\rho-2\ta X/H$. For $z=\frac G{H^2}(v+\frac\g nu)$ this gives $\dot z=\frac G{H^2}(\frac\g n-f)\,\dot u$, and $\dot u=\frac1f(\frac{H^2}Gz-\frac\g nu)$. Insert $\frac\g n=\frac Hn+\ep$ and $z=y-\frac\beta Hu$ in $\dot y=\dot z+(\beta u/H)^{\cdot}$. The factor of $y$ is $A$, and the factor of $u$ is
+\[-\frac{b^2}{fG}+\frac1H\Bigl[\dot\beta+\frac{f-2\ep}f\,b\Bigr]+\frac1{H^2}\Bigl[\frac{G\ep(f-\ep)}f+\beta\ta X\Bigr].\]
+Since $G/(\ta X)=\frac2{cr}$, the last bracket vanishes by the definition of $\beta$, and differentiating $\beta$ with \eqref{rel} one finds that the first bracket vanishes too. This is \eqref{first}. Eliminate $u$. The factor of $y$ in \eqref{second} is $\dot A-\frac{\dot E}EA+A^2+A-\frac{b^2H^2}{(fG)^2}$. It is linear in $H$, because $A^2-(\frac{bH}{fG})^2$ is, and the coefficient of $H=\g-n+X$ is
+\[\frac b{fG}\Bigl(\frac{2\ep}f-1-\frac{\dot b}b\Bigr)=-\frac{\dot G}{n\,fG}=\frac\rho{nf},\qquad\mbox{because}\quad \dot b=\Bigl(\frac{2\ep}f-1\Bigr)b+\frac{\dot G}n .\qedhere\]\end{proof}
+The program \texttt{identities.py} tests these formulas with exact fractions at random values. Equation \eqref{second} is the heart of the matter: \emph{the multipole number enters the static problem only through $\g$ times the squared speed $c_S=\rho/n$.} In four dimensions the corresponding fact is familiar from the static equation for tidal deformations \cite{DN}. In Lovelock gravity \c{C}elik \cite[(10)]{Ce} derived a static equation in which $\g$ also stands only in front of $\frac{T''}{T'}-\frac{2T'}T=-\frac\rho r$. It is written for another variable, a version of the variable $Y$ of Kodama and Ishibashi, and used to compute tidal Love numbers for $\Lambda=0$. Its coefficients have a pole where $f'=0$, and between two horizons there is such a point. The coefficients of \eqref{second} have no pole between the horizons:
+\begin{lemma}\label{bpos} If $1/T$ is convex on $[r_h,r_c]$, then $b>0$ and $E>0$ on $(r_h,r_c)$.\end{lemma}
+\begin{proof} From the last formula, $(fb/r)^{\cdot}=\frac{f\dot G}{nr}=-\frac{\rho fG}{nr}\le0$. At a horizon $\dot f=-2\ep\ne0$ and $fb\to\frac{2\ep^2}{cr}>0$. So $fb/r$ decreases (weakly) to a positive number.\end{proof}
+\begin{lemma}\label{aff} $1/T$ is not an affine function of $r$ on any interval.\end{lemma}
+\begin{proof} Let $1/T=c_0-c_1r$; $c_1\ne0$ since $T'\ne0$. Then $\ep=\ep_0+\ep_1r$ with $\ep_1\ne0$, and $rf'=2(f-\ep)$ gives $f=\ep_0+2\ep_1r+Cr^2$. So $\psi=(1-f)/r^2$ is a polynomial $j$ in $x=1/r$, $j(x)=(1-\ep_0)x^2-2\ep_1x-C$, and $W(j(x))=\mu x^{n+1}$ for all $x$. If $\ep_0\ne1$, the left side is symmetric about the vertex $x_0\ne0$ of $j$; but $\mu x^{n+1}$ vanishes only at $x=0$. If $\ep_0=1$, then $W$ has degree $n+1=D-1$, more than a Lovelock theory allows.\end{proof}
+
+\subsection{Proof of Theorem \ref{A}}
+In the coordinate $\rs$ the potential is smooth and decays exponentially at both ends. So $N_l$ is finite, and it is the number of zeros in $(r_h,r_c)$ of the solution $u$ of \eqref{ueq} with $\s=0$ that is regular at $r_h$, $u(r_h)=1$ (Sturm's oscillation theorem; $\Psi/u>0$).
+
+\emph{(a), step 1: $y$ has as many zeros as $u$.} Let $\kappa=y/u$. By \eqref{ydef} $f\kappa\to\frac{2\ep^2}{crH}>0$ at $r_h$. The same is true at $r_c$: there $v$ has a finite limit; if it is not $0$, $u$ diverges like a logarithm, and if it is $0$, $u(r_c)\ne0$. So $\kappa\to+\infty$ at both ends. By \eqref{first} $u$ and $y$ have no common zero. At a zero of $u$, $\dot u=\frac{H^2}{fG}y$, so $\kappa$ jumps from $-\infty$ to $+\infty$. At a zero of $y$, $\dot\kappa=-E<0$. If $u$ has $N$ zeros, they divide $(r_h,r_c)$ into $N+1$ intervals. In each of the first $N$ the function $\kappa$ goes from $+\infty$ to $-\infty$ and crosses $0$ only downwards, so exactly once. In the last one it goes from $+\infty$ to $+\infty$, so it has no zero. Hence $y$ has exactly $N$ zeros.
+
+\emph{Step 2: comparison.} \eqref{second} is $\bigl(\frac rE\dot y\bigr)^{\cdot}=\frac rE\bigl[a_0+\frac{\g\rho}{nf}\bigr]y$. Let $\g_1<\g_2$ and let $y_1,y_2$ be the two functions $y$. For $M=\frac rE(\dot y_1y_2-y_1\dot y_2)$ we have
+\[\dot M=-(\g_2-\g_1)\,\frac{r\rho}{nfE}\,y_1y_2 .\]
+At $r_h$ the functions $fy_i$ are analytic and $1/E=O(f^3)$, so $M\to0$. Let $\zeta$ be the first zero of $y_2$ and suppose that $y_1$ has no zero in $(r_h,\zeta)$. Both functions are positive there, so $M(\zeta)\le0$; but $M(\zeta)=-\frac rEy_1\dot y_2\ge0$. Hence $\rho=0$ on $(r_h,\zeta)$, and $1/T$ is affine there, against Lemma~\ref{aff}. In the same way $y_1$ has a zero between any two consecutive zeros of $y_2$. So $y_1$ has at least as many zeros as $y_2$. With step 1, $N_l$ does not increase.
+
+\emph{(b)} is the argument of Takahashi and Soda \cite{TS4}. The energy of a function $u$ with compact support is $\mathcal E[u]=\int\bigl(fr^2gu'^2-\frac\g nrg'u^2\bigr)dr$. For a fixed $u$ and $\g\to\infty$
+\[\g\,\mathcal E[u]\longrightarrow-\int\frac rn\,G'u^2dr=\int\frac rn\Bigl(\frac1T\Bigr)''u^2dr .\]
+If $(1/T)''<0$ on an interval, take $j$ functions with disjoint supports in it. For large $\g$ all have negative energy, so $N_l\ge j$.\hfill$\square$
+\begin{remark} The other types fit into the same picture. For static tensor modes $(fr^2T'\chi')'=\frac{2+\g_t}{n-2}\,rT''\chi$, so $\g_t$ multiplies $T''$; if $T$ is convex no tensor mode grows, and if not, tensor modes grow for large $\g_t$. For vector modes the factor is $T'>0$.\end{remark}
+
+\section{Charged holes: results}
+Now $Q\ne0$. The scalar modes obey Takahashi's $2\times2$ system \cite{Tak}. A growing mode is an eigenfunction with eigenvalue $-\s^2<0$ of the Friedrichs extension of its operator. For $\Lambda<0$ and $D\ge7$ no boundary condition at infinity has to be chosen: both channels behave like $\frac{(n-2)(n-4)}{4\rs^2}$ with $\frac{(n-2)(n-4)}4\ge\frac34$ (limit point case).
+
+\begin{theorem}\label{main} Let $D=7$ and $W=\psi-\frac1{20}\psi^2+2$, that is $\al=-\frac1{20}$, $\la=-2$ in units $r_h=1$. The extremal charge is $\Qe^2=\frac{159}{40}$. For every hole with $r_h=1$ and
+\[\tfrac{24}{25}\,\Qe^2\le Q^2\le\Qe^2:\]
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(a)] $f>0$ and $T'>0$ for $r>1$, $W'>0$ for all $r>0$, and $T$ and $1/T$ are strictly convex for $r\ge1$. No tensor mode and no vector mode grows.
+\item[(b)] No scalar mode with $l=2$ grows.
+\item[(c)] A scalar mode with $l=9$ grows.
+\end{enumerate}
+For the extremal hole, and for all holes with $Q^2$ close enough to $\Qe^2$, scalar modes grow for every $l$ with $3\le l\le34$.\end{theorem}
+So with charge neither $l=2$ nor large $l$ nor both together decide. The holes themselves are regular: the three squared speeds are positive everywhere outside, there are no ghosts, and $r=0$ is the only singularity. The coupling is negative, which is not the sign suggested by string theory. We know no example with $\la\ge0$ and couplings $a_k\ge0$.
+
+Table~\ref{num} shows numerically where the modes begin to grow. As the charge increases, $l=9$ is the first to grow, at $1-Q^2/\Qe^2\approx0.054$. The multipole $l=3$ follows only at $10^{-4}$, and $l=2$ never. A computation that samples a few charges and $l=2,3,4$ will hardly meet the instability. This is the likely reason why the random search quoted in \cite{C3} for $\al<0$, with $l=2,3,4$, found nothing.
+\begin{table}[ht]\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l|ccccccccccc}
+$l$&2&3&4&5&6&7&8&9&10&12&16\\\hline
+Theorem \ref{main}, $D=7$&--&0.00009&0.010&0.029&0.043&0.050&0.053&0.054&0.052&0.047&0.033\\
+Example B, $D=7$&--&--&--&--&0.0001&0.004&0.013&0.025&0.037&0.054&0.068\\
+Example E, $D=5$&--&--&0.00008&0.003&0.009&0.016&0.021&0.023&0.024&0.023&0.015
+\end{tabular}
+\caption{Largest $1-Q^2/\Qe^2$ at which the scalar $l$-mode grows; a dash means no growth up to the extremal charge. Floating point (\texttt{counts.py}), an illustration and not a proof.}\label{num}\end{table}
+
+\begin{theorem}\label{table} For the extremal holes with $r_h=1$ in the following table, $f>0$ and $T'>0$ for $r>1$, $W'>0$ and $T$, $1/T$ are strictly convex for $r\ge1$, no scalar mode with $l$ in the fourth column grows, and scalar modes with every $l$ in the last column grow. The same holds for all holes with $r_h=1$ and $Q^2$ close enough to $\Qe^2$.
+\begin{center}\small\begin{tabular}{ccccc}
+&$D$&$W(\psi)$, $\ \Qe^2$&no growth&growth\\\hline
+B&7&$\psi-\frac1{50}\psi^2+\frac{15}2$, $\ \frac{306}{25}$&$l=2,3,4,5$&$6\le l\le871$\\[2pt]
+C&10&$\psi+\frac15\psi^2-\frac2{27}\psi^3$, $\ \frac{10}9$&$l=2$&$l=3,4$\\[2pt]
+D&10&$\psi-\frac1{100}\psi^2+\frac1{20}$, $\ \frac{37}{35}$&$l=2$&$l=3,4$\\[2pt]
+E&5&$\psi-\frac1{50}\psi^2+5$, $\ 11$&$l=2,3$&$4\le l\le29$
+\end{tabular}\end{center}\end{theorem}
+\emph{Comments.} Example B: even the first four multipoles together do not decide. (There $\rho=\frac1{196}$ at the horizon, close to the limit of convexity; this is why the last column is so long.) Example C is asymptotically flat ($\Lambda=0$). Its cubic coupling is negative; inside the horizon, near $r=0.89$, $W'$ vanishes and the curvature is singular, while outside everything is regular. Example D has small couplings, close to Einstein--Maxwell theory. In C and D the growth is confined to holes that are very close to the extremal one; in D, in floating point, to $1-Q^2/\Qe^2<3\cdot10^{-5}$. For example E in $D=5$, ``no growth'' refers to the Friedrichs extension; we have not compared it with the condition that the conformal metric at infinity is fixed. The growth holds for every boundary condition.
+
+\begin{corollary}\label{dS} Let $W_0=\psi+\frac15\psi^2-\frac2{27}\psi^3$ and $D=10$. For every sufficiently small $\la>0$ the extremal hole of $W=W_0-\la$ with $r_h=1$ has a cosmological horizon, $T$ and $1/T$ are strictly convex between the horizons, no scalar mode with $l=2$ grows, and scalar modes with $l=3$ and $l=4$ grow.\end{corollary}
+So for charged holes with $\Lambda>0$, too, $l=2$ does not decide in every Lovelock theory. In \cite{C3} this question was left open. In Einstein--Maxwell theory $l=2$ does decide, for $\Lambda\ge0$ \cite{C4}. But even there the count is not ordered:
+\begin{proposition}\label{EM} Einstein--Maxwell theory, $D=11$, extremal black holes with $\Lambda>0$, $r_h=1$, $q=Q^2=1-\frac54\la$. If $\frac{115}{243}<q<1$, infinitely many scalar modes with $l=4$ grow. If moreover $q>0.727$, only finitely many with $l=2$ grow.\end{proposition}
+
+\subsection{What the near-horizon region says}
+Let $f$ have a double zero at $r=1$ with $k=\frac12f''(1)>0$. By \cite[Theorem~5]{C3} the potential of the system is $f\cdot(U+O(r-1))$ with
+\begin{equation}\label{U}U=\begin{pmatrix}\frac{\g\rho}n-2\ta&w\\ w&\g+2(k+\ta)\end{pmatrix},\qquad w^2=\frac{4m\ta(k+\ta)}n ,\qquad k+\ta=\frac{n(n-1)Q^2}T,\end{equation}
+all functions at $r=1$, and if the smaller eigenvalue of $U$ is less than $-\frac k4$, the extremal hole has infinitely many growing modes for this $l$, and all holes near it have some. This is the bound of Breitenlohner and Freedman for the throat, see \cite{DR,HI,DS}.
+\begin{proposition}\label{throat} Let $1/T$ be strictly convex at $r=1$. The multipoles $l\ge2$ that violate the bound are consecutive. If $T''/T'\ge\frac k4$ at $r=1$, then $l=2$ violates the bound if any $l\ge2$ does.\end{proposition}
+\begin{proof} The lower right entry of $U+\frac k4$ is positive, so the bound is violated if and only if $p(\g)=\det(U+\frac k4)<0$. This is a quadratic polynomial in $\g$ with leading coefficient $\frac\rho n>0$, and $p(n)=\bigl(\frac k4-\frac{T''}{T'}\bigr)\bigl(n+2(k+\ta)+\frac k4\bigr)$, since $2\ta-\rho=\frac{T''}{T'}$ at $r=1$. If $p(n)\le0$ and $p(\g_1)<0$ with $\g_1>n$, then $p<0$ on $(n,\g_1]$.\end{proof}
+If $T''/T'<\frac k4$, as in all examples above, the interval may begin above $l=2$. It may begin as high as one likes:
+\begin{proposition}\label{large} Let $D=7$, $W=\psi-\frac1{10L}\psi^2+L$, $r_h=1$, $Q=\Qe$. For all sufficiently large $L$, $T$ and $1/T$ are strictly convex for $r\ge1$, and the bound is violated exactly for
+\[\kappa_-<\frac{l(l+4)}L<\kappa_+,\qquad \kappa_\mp\to\frac{615\mp15\sqrt{1321}}8=8.73,\ 145.02\quad(L\to\infty).\]\end{proposition}
+So the first violating multipole tends to infinity with the size of the hole in units of the anti-de~Sitter radius: \emph{no fixed finite set of multipoles, together with the limit $l\to\infty$, tests the near-horizon bound.} (Whether the multipoles below the first violating one are free of growth is proved only in the examples.) Theorem~\ref{main} is the case $L=2$. In the limit the horizon becomes flat and $l(l+4)/L$ becomes the square of a momentum. That a flat charged horizon can be unstable at momenta in a band that does not contain zero is a known phenomenon in other theories: Nakamura, Ooguri and Park \cite{NOP} found it with a Chern--Simons term, where it leads to spatially modulated phases; Takeuchi \cite{Tk} and Gurung and Mukhopadhyay \cite{GM} studied it with terms of higher order in the curvature. Here it occurs without a Chern--Simons term.
+
+\section{Charged holes: proofs}\label{pr}
+\subsection{The criterion and the certificates}
+We use the sufficient criterion of \cite[Theorem~11]{C3}. Let $f>0$, $W'>0$, $T'>0$ outside the horizon, $\xi=n^2(n-1)Q^2r^{1-n}/T$, and let $\theta,\varphi$ be continuous and piecewise smooth. Put
+\begin{gather*}R=\Bigl(\frac\g n-f\theta\Bigr)\Bigl(\rho-\frac{2\ta X}H\Bigr)+r(f\theta)'+f\theta-f\theta^2,\\ R_1=\g\Bigl(1+\frac{2\xi}{nH}\Bigr)+r(f\varphi)'-(n-1)f\varphi-\frac{2\xi}H\,f\varphi-f\varphi^2 .\end{gather*}
+If
+\begin{equation}\label{crit}R_1>0\quad\mbox{and}\quad R\,R_1\ge\frac{m\ta\xi}{H^2}\Bigl(\frac{2\g}n-f\theta-f\varphi\Bigr)^2\end{equation}
+outside the horizon, no scalar mode with this $l$ grows. The reason: in suitable variables $u,y$ (not those of Section~2) and with $P=\frac\ta{TH^2}$, $a=\dot u-\frac\xi H(u+y)$, $b=\dot u+\dot y-\frac{m\ta+\xi}H(u+y)-a$, the energy of Takahashi's system is, for functions with compact support,
+\begin{equation}\label{en}\int P\Bigl[f(a+\theta u)^2+\frac{f\xi}{m\ta}(b+\varphi y)^2+R\,u^2+\frac{2\xi}H\Bigl(f\theta+f\varphi-\frac{2\g}n\Bigr)uy+\frac\xi{m\ta}R_1y^2\Bigr]\frac{dr}r .\end{equation}
+We checked again that the squares are completed correctly (\texttt{identities.py}); that the energy has this form is derived in \cite{C3} from Takahashi's printed potential and was tested there by a program.
+
+Let $x=1/r\in[0,1]$. We take
+\[f\theta=(1-x)\,p(x),\qquad f\varphi=(1-x)\,q(x)\]
+with polynomials $p,q$ that were found by a numerical search. For the holes of Theorem~\ref{main} and $l=2$ they are
+\begin{align*}p&=-0.2194+31.8686x-116.6156x^2+197.8933x^3-43.5163x^4-199x^5+155.0677x^6,\\ q&=-1.7303+39.9791x-125.8626x^2+175.8897x^3-4.9484x^4-166.1804x^5+95.0175x^6 .\end{align*}
+The others are in the file \texttt{certificates.json}.
+
+\emph{The horizon.} At the extremal charge $W(x^2)-W(\psi)=W(x^2)-\mu x^{n+1}+Q^2x^{2n}$ is a polynomial in $x$ with a double zero at $x=1$, and it is divided by $(1-x)^2$ exactly. With $x^2f=x^2-\psi$ this gives $\frac{(1-x)^2}f$ as a function without a singularity, and so $f\theta^2$ and $f\varphi^2$. At $x=1$ one has $R=\frac{\g\rho}n-2\ta+p(1)-\frac{p(1)^2}k$ and $R_1=\g+2(k+\ta)+q(1)-\frac{q(1)^2}k$, and the right side of \eqref{crit} is $w^2$; the best values $p(1)=q(1)=\frac k2$ give the condition $\det(U+\frac k4)\ge0$. \emph{Infinity.} At $x=0$, for $\Lambda<0$, $\ta=n-1$, $\rho=n$, $X=\xi=0$, $f\theta^2=f\varphi^2=0$, so $R=\g-(n-1)p(0)$ and $R_1=\g-(n-1)q(0)$; for $\Lambda=0$ the terms $-p(0)^2$, $-q(0)^2$ are added. Both end points belong to the intervals that are covered.
+
+\emph{Smaller charge.} Let $Q^2=\Qe^2-d$, $d\ge0$, $r_h=1$. Then $\mu$ decreases by $d$ as well, and $W(x^2)-W(\psi)$ grows by $d(x^{n+1}-x^{2n})\ge0$. So $f>0$, and
+\begin{equation}\label{one}0\le\frac{(1-x)^2}{f}\le\frac{x^2B(x)}{F(x)},\qquad B=\frac{W(x^2)-W(\psi)}{x^2-\psi},\qquad F=\frac{W(x^2)-W(\psi)}{(1-x)^2}\Big|_{d=0},\end{equation}
+with $B$ at the charge $Q$. The function $\frac{(1-x)^2}f$ is not continuous at $x=1$, $d=0$, but $f\theta^2$ and $f\varphi^2$ enter $R$ and $R_1$ with a minus sign, and the upper bound is enough. All other terms are continuous in $(x,d)$. So if \eqref{crit} holds with strict inequality on $[0,1]$ for $d=0$, it holds for all small $d$. This proves the statement on neighbouring holes in the fourth column of Theorem~\ref{table}.
+
+\emph{The programs.} \texttt{certify.py} covers $[0,1]$ by intervals and proves on each $W'>0$, $\ta>0$, $0<\rho<2\ta$, $F>0$ (for $\Lambda=0$: $F/x^2>0$), $B>0$ and \eqref{crit} with strict inequality, with exact rational input and outward rounding (\texttt{mpmath}). For Theorem~\ref{main} the range $0\le d\le\frac{\Qe^2}{25}$ is divided into 12 parts and \eqref{one} is used. \texttt{certify\_arb.py} proves the same with Arb balls and other formulas: $T'$ and $T''$ from power series of $T$, $\psi$ from a square root or an interval Newton step, $f$ from its definition for $\frac18\le x\le\frac34$. The two programs share the polynomials and the criterion \eqref{crit}; an error in the criterion would not be seen by them. As a control both are run with the same functions for the smallest $l$ that grows. This statement is false, since $\det(U+\frac k4)<0$, and both programs reject it for every example.
+
+\subsection{Growth}
+\emph{Extremal holes and their neighbours.} In units $r_h=1$, with $W_j=W^{(j)}(1)$: $(n-1)\Qe^2=(n+1)W(1)-2W_1$, $\ta=n-1-\frac{2W_2}{W_1}$, $k=\frac{n(n-1)\Qe^2}{W_1}-\ta$, and $T''(1)=(n-1)(n-2)W_1-4(n-1)W_2+4W_3+(6-2k)W_2$. For Theorem~\ref{main} $k=\frac{757}9$, $\ta=\frac{38}9$, $\rho=\frac{52}{57}$, and
+\[\det(U+\tfrac k4)=\tfrac{13805623}{13680},\ -\tfrac{16198157}{13680},\ -\tfrac{156960971}{41040}\qquad\mbox{for }l=2,3,4 .\]
+The determinants of all examples are computed with exact fractions (\texttt{growth.py}). By Proposition~\ref{throat} the negative ones are consecutive; the program gives the last columns.
+
+\emph{Growth away from the extremal charge.} \eqref{en} with $\theta=\varphi=0$ is
+\begin{equation}\label{en0}\int P\Bigl[fa^2+\frac{f\xi}{m\ta}b^2+\frac\g n\Bigl(\rho-\frac{2\ta X}H\Bigr)u^2-\frac{4\g\xi}{nH}\,uy+\frac{\g\xi}{m\ta}\Bigl(1+\frac{2\xi}{nH}\Bigr)y^2\Bigr]\frac{dr}r .\end{equation}
+It may be used for $u,y$ that are smooth up to the horizon and vanish for large $r$: cut them off where $\rs\approx-\Omega$; the cost tends to $0$ as $\Omega\to\infty$, because near the horizon $u$ and $y$ are bounded and the potential is integrable in $\rs$. For $l=9$ let $s=\frac{r-1}{r-1+1/20}$, $s_1=\frac{140}{143}$ (this is $r=\frac{10}3$), and for $r\le\frac{10}3$
+\begin{align*}u&=(s_1-s)(32.876-75.859\,s+100\,s^2-49.092\,s^3),\\ y&=(s_1-s)(17.443-27.851\,s+24.402\,s^2+11.666\,s^3),\end{align*}
+and $u=y=0$ beyond. The energy \eqref{en0} is negative for all $0\le1-Q^2/\Qe^2\le\frac1{25}$. This is proved with interval arithmetic by \texttt{growth.py} and by \texttt{certify\_arb.py}, which share the functions $u,y$ and the formula \eqref{en0} and differ in the arithmetic and in the formulas for $\psi$, $T$, $T'$, $T''$. As a control both programs are run with $1$ in place of $4$ in \eqref{en0} and then do not find a negative value. So there is a negative eigenvalue; this is (c).
+
+\emph{Theorem~\ref{main}(a).} The convexity is part of the certificates. $W'^2=\frac75-\frac15(\mu x^6-Q^2x^{10})$ for all $x>0$; the bracket has its maximum at $x^4=\frac{3\mu}{5Q^2}$, where it is less than $3$, so $W'>0$ down to $r=0$. Tensor modes do not grow since $T''>0$ \cite{Tak1}. For vector modes each term of the energy identity \cite[(47)]{Tak} is non-negative when $f,T,T'>0$ and $l\ge2$; see \cite[proof of Theorem~12]{C3} for $\Lambda<0$ and extremal holes.\hfill$\square$
+
+\subsection{The remaining proofs}
+\emph{Corollary~\ref{dS}.} $\det(U+\frac k4)$ depends continuously on $\la$, so $l=3$ and $l=4$ grow. For $l=2$ let $\theta_0,\varphi_0$ be the functions of example C, and use them for small $\la>0$ too. On $r\le r_0$, for any fixed $r_0$, everything converges uniformly as $\la\to0$ (the double zero at $r=1$ stays), and \eqref{crit} is strict. For $r\ge r_0$ let $z=\la r^2\in[0,1]$. Up to errors that vanish as $r_0\to\infty$, $\la\to0$ we have $f=1-z$, $\dot f=-2z$, $\rho=n$, $X=\xi=0$, $\theta_0=p(0)=:p_0$, $\varphi_0=q(0)=:q_0$, and
+\[R=\g-(1-z)\bigl[(n-1)p_0+p_0^2\bigr]-2zp_0,\qquad R_1=\g-(1-z)\bigl[(n-1)q_0+q_0^2\bigr]-2zq_0 .\]
+Both are linear in $z$. At $z=0$ they are positive by the certificate, and at $z=1$ they are $18-2p_0$ and $18-2q_0$ with $p_0=1.988$, $q_0=-8.5793$. The right side of \eqref{crit} tends to $0$. In the same way $\ta$, $\rho$ and $2\ta-\rho$ stay positive.\hfill$\square$
+
+\emph{Proposition~\ref{EM}.} Here $\ta=8$, $\rho=9$, $k+\ta=72q$, and
+\[\det(U+\tfrac k4)=12(1-q)(115-243q)\ \ (l=4),\qquad 2916q^2-2168q+36\ \ (l=2).\]
+The first is negative for $\frac{115}{243}<q<1$. The second is positive for $q\ge0.727$; then near the extremal horizon the potential is at least $-\frac{1-\delta}{4\rs^2}$ with some $\delta>0$, and at the cosmological horizon it decays exponentially. By Hardy's inequality the number of negative eigenvalues is finite.\hfill$\square$
+
+\emph{Proposition~\ref{large}.} Let $L\to\infty$. Then $\Qe^2/L\to\frac32$, $\mu/L\to\frac52$, $W'^2\to\frac75-x^6+\frac35x^{10}$, which is between $1$ and $\frac75$ on $[0,1]$, and with $h=15(x^6-x^{10})$
+\[\ta\to4+\frac h{5W'^2},\qquad \dot\ta\to\frac{\dot h}{5W'^2}-\frac{2h^2}{25W'^4},\qquad \dot h=150x^{10}-90x^6 ,\]
+uniformly in $x\in[0,1]$. On $[0,1]$ $0\le h<2.8$ and $-7.8<\dot h\le60$. So in the limit $\rho\ta=\ta(1+\ta)-\dot\ta\ge20-12>0$ and $(2\ta-\rho)\ta=\ta(\ta-1)+\dot\ta\ge12-1.6-0.7>0$: strict convexity. Moreover $(W(x^2)-W(\psi))/L\to1-\frac52x^6+\frac32x^{10}$, which is positive on $[0,1)$ with a double zero at $1$, so $f>0$ for $r>1$. At $r=1$: $\ta\to4$, $k/L\to30$, $\rho\to2$, and with $\g=\kappa L$
+\[\frac{\det(U+\frac k4)}{L^2}\to\Bigl(\frac{2\kappa}5+\frac{15}2\Bigr)\Bigl(\kappa+\frac{135}2\Bigr)-96\kappa=\frac{2\kappa^2}5-\frac{123\kappa}2+\frac{2025}4 .\]
+Its zeros are the stated numbers.\hfill$\square$
+
+\section{Limits, open questions, earlier work}\label{lim}
+\subsection{What is not shown}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item Single modes of the linearised equations. No decay rates, no sums over all modes, nothing non-linear, no growth rates.
+\item The master equations of Takahashi and Soda \cite{TS3} and of Takahashi \cite{Tak} are cited, not derived. Theorems~\ref{main} and~\ref{table} rely on \cite[Theorems~5 and~11]{C3}, a preprint that is not peer reviewed.
+\item With charge we give counterexamples and no criterion. Open: a condition on the background under which $l=2$ decides with charge; whether the growing multipoles of a charged hole are always consecutive, as in all our examples; whether $l=2$ decides if $\la\ge0$ and all couplings $a_k\ge0$.
+\item When $r_h$ is close to $r_c$ the multipole $l=2$ decides with charge too \cite[Theorem~13]{C3}. So the failure needs horizons that are not close to each other, or only one horizon.
+\item Not treated: rotating holes; for neutral holes flat and hyperbolic horizons; the order of the growth rates. Theorem~\ref{A} counts modes and does not say that $l=2$ grows fastest.
+\end{itemize}
+\subsection{What was known, and the search}
+That $l=2$ is the most dangerous multipole when $\Lambda>0$ has been observed often: Konoplya and Zhidenko \cite{KZ3} for charged holes in Einstein gravity, \cite{CKZ} for neutral Gauss--Bonnet holes, Chen and Li \cite{CL} at leading order in $1/D$. In the opposite direction, Cai, Li and Sun \cite{CLS} found for charged Gauss--Bonnet--de~Sitter holes in $D=5$ that higher multipoles violate the near-horizon bound more easily than $l=2$; this is the instability at large $l$, where $1/T$ is not convex. In $D\ge6$ they find that a larger $l$ makes a violation harder. The marginal role of low multipoles in the asymptotically flat extremal Reissner--Nordstr\"om hole for $D\ge8$, from which example C starts, is noted in \cite{C2}. Alipour \cite{Al} proves stability for a family of charged Gauss--Bonnet holes in $D=6$ with $\al>0$. For large $l$ see also Konoplya and Zhidenko \cite{KZ2}, Gannouji, Riffo Vald\'es, Rozas-Rojas and Tapia P\'erez \cite{GVR}, and Ignatius \cite{Ig}, whose deposited package concerns large $l$ at zeros of the coefficient that decides there, and whose text we have not seen. The tidal papers of \c{C}elik \cite{Ce} and of Singha and Chakraborty \cite{SC} treat static perturbations in Lovelock gravity and make no statement on the order of the multipoles.
+
+We have not found Theorem~\ref{A} or the charged examples in the literature. The search (30 December 2026) was limited: the titles of the papers that cite \cite{TS3} (95), \cite{TS4} (95) and \cite{Tak} (25) in INSPIRE, papers of the authors named above, INSPIRE titles on charged Gauss--Bonnet holes and on modulated instabilities, and DataCite (with Zenodo and arXiv) by words for 2026; \cite{Ce} was read except for the details of its integrals, \cite{SC,GVR} by words, \cite{Al,Tk,GM} in abstract. Not reached: Google Scholar, ADS, OSF. We make no claim of priority.
+
+\section*{Programs}
+\begin{center}\url{https://github.com/arhancanli/quantavane-one-multipole-decides}\end{center}
+\texttt{certify.py}, \texttt{certify\_arb.py}, \texttt{growth.py}, \texttt{identities.py}, \texttt{counts.py}, with controls. Theorem~\ref{A} and its corollaries, Corollary~\ref{dS} (apart from example C) and Propositions~\ref{EM} to~\ref{large} are proved on paper. Theorems~\ref{main} and~\ref{table} use a computer: interval arithmetic for the absence of growth, for convexity and for (c), and exact fractions for the near-horizon bound.
+
+\section*{Statement on the use of artificial intelligence, and status}
+AI tools were used for assistance in all parts of this work: finding and writing the proofs, the programs, the literature search, the internal checks and the text. The author takes responsibility for the content. This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{1pt}
+\bibitem{Al} M.~R.~Alipour, Linear mode stability of charged Gauss--Bonnet--AdS black holes along the triple line, arXiv:2612.43325.
+\bibitem{CLS} R.-G.~Cai, L.~Li, H.-T.~Sun, Instability in charged Gauss--Bonnet--de~Sitter black holes, Phys.\ Rev.\ D 105 (2022) 064032, arXiv:2109.06425.
+\bibitem{C0} A.~Canli, Scalar-type mode stability of static vacuum black holes with a cosmological constant in every dimension, preprint, December 2026, \url{https://github.com/arhancanli/quantavane-black-hole-stability}.
+\bibitem{C1} A.~Canli, The large-multipole test is exact for static Lovelock black holes with non-positive cosmological constant, preprint, December 2026, \url{https://github.com/arhancanli/quantavane-lovelock-stability-test}.
+\bibitem{C2} A.~Canli, Charged static black holes with a cosmological constant: exactly one critical charge in every dimension $D\ge7$, preprint, December 2026, \url{https://github.com/arhancanli/quantavane-charged-black-hole-stability}.
+\bibitem{C3} A.~Canli, Low multipoles decide: static Lovelock black holes with a positive cosmological constant or with charge, preprint, version 3.0, December 2026, \url{https://github.com/arhancanli/quantavane-lovelock-de-sitter-stability}.
+\bibitem{C4} A.~Canli, Charged static black holes with a cosmological constant $\Lambda\ge0$: if any mode grows, a mode with $l=2$ grows, preprint, version 1.0, December 2026, \url{https://github.com/arhancanli/quantavane-l2-decides-charged-black-holes}.
+\bibitem{Ce} U.~C.~\c{C}elik, Tidal Love numbers of black holes in Lovelock gravity, arXiv:2611.35122.
+\bibitem{CL} B.~Chen, P.-C.~Li, Static Gauss--Bonnet black holes at large $D$, JHEP 05 (2017) 025, arXiv:1703.06381.
+\bibitem{CKZ} M.~A.~Cuyubamba, R.~A.~Konoplya, A.~Zhidenko, Quasinormal modes and a new instability of Einstein--Gauss--Bonnet black holes in the de~Sitter world, Phys.\ Rev.\ D 93 (2016) 104053, arXiv:1604.03604.
+\bibitem{DS} O.~J.~C.~Dias, J.~E.~Santos, Origin of the Reissner--Nordstr\"om--de~Sitter instability, Phys.\ Rev.\ D 102 (2020) 124039, arXiv:2005.03673.
+\bibitem{DG} G.~Dotti, R.~J.~Gleiser, Gravitational instability of Einstein--Gauss--Bonnet black holes under tensor mode perturbations, Class.\ Quant.\ Grav.\ 22 (2005) L1, arXiv:gr-qc/0409005.
+\bibitem{DR} M.~Durkee, H.~S.~Reall, Perturbations of near-horizon geometries and instabilities of Myers--Perry black holes, Phys.\ Rev.\ D 83 (2011) 104044, arXiv:1012.4805.
+\bibitem{GVR} R.~Gannouji, J.~Riffo Vald\'es, M.~Rozas-Rojas, L.~Tapia P\'erez, Penrose limit and the stability of Lovelock black holes, arXiv:2612.00277.
+\bibitem{GD} R.~J.~Gleiser, G.~Dotti, Linear stability of Einstein--Gauss--Bonnet static spacetimes. Part II: vector and scalar perturbations, Phys.\ Rev.\ D 72 (2005) 124002, arXiv:gr-qc/0510069.
+\bibitem{GM} A.~Gurung, S.~Mukhopadhyay, Spatially modulated instabilities of an AdS black hole, arXiv:2604.19306.
+\bibitem{DN} T.~Damour, A.~Nagar, Relativistic tidal properties of neutron stars, Phys.\ Rev.\ D 80 (2009) 084035, arXiv:0906.0096.
+\bibitem{HI} S.~Hollands, A.~Ishibashi, Instabilities of extremal rotating black holes in higher dimensions, Commun.\ Math.\ Phys.\ 339 (2015) 949, arXiv:1408.0801.
+\bibitem{Ig} A.~D.~Ignatius, Verification bundle for: High-harmonic scalar stability at zeros of the eikonal coefficient for spherical Lovelock black holes, Zenodo, November 2026, doi:10.5281/zenodo.24666069.
+\bibitem{KI} H.~Kodama, A.~Ishibashi, Stability of higher-dimensional Schwarzschild black holes, Prog.\ Theor.\ Phys.\ 110 (2003) 901, arXiv:hep-th/0305185; Master equations for perturbations of generalised static black holes with charge in higher dimensions, Prog.\ Theor.\ Phys.\ 111 (2004) 29, arXiv:hep-th/0308128.
+\bibitem{KZ3} R.~A.~Konoplya, A.~Zhidenko, Instability of higher dimensional charged black holes in the de~Sitter world, Phys.\ Rev.\ Lett.\ 103 (2009) 161101, arXiv:0809.2822.
+\bibitem{KZ2} R.~A.~Konoplya, A.~Zhidenko, Eikonal instability of Gauss--Bonnet--(anti-)de~Sitter black holes, Phys.\ Rev.\ D 95 (2017) 104005, arXiv:1701.01652.
+\bibitem{NOP} S.~Nakamura, H.~Ooguri, C.-S.~Park, Gravity dual of spatially modulated phase, Phys.\ Rev.\ D 81 (2010) 044018, arXiv:0911.0679.
+\bibitem{RTW} H.~S.~Reall, N.~Tanahashi, B.~Way, Causality and hyperbolicity of Lovelock theories, Class.\ Quant.\ Grav.\ 31 (2014) 205005, arXiv:1406.3379.
+\bibitem{SC} C.~Singha, S.~Chakraborty, Tidal deformation of black holes in Lovelock gravity, arXiv:2508.14944.
+\bibitem{Tak1} T.~Takahashi, Fatal effects of charges on stability of black holes in Lovelock theory, Prog.\ Theor.\ Phys.\ 125 (2011) 1289, arXiv:1102.1785.
+\bibitem{Tak} T.~Takahashi, Instability of charged Lovelock black holes: vector perturbations and scalar perturbations, Prog.\ Theor.\ Exp.\ Phys.\ 2013 (2013) 013E02, arXiv:1209.2867.
+\bibitem{TS3} T.~Takahashi, J.~Soda, Master equations for gravitational perturbations of static Lovelock black holes in higher dimensions, Prog.\ Theor.\ Phys.\ 124 (2010) 911, arXiv:1008.1385.
+\bibitem{TS4} T.~Takahashi, J.~Soda, Catastrophic instability of small Lovelock black holes, Prog.\ Theor.\ Phys.\ 124 (2010) 711, arXiv:1008.1618.
+\bibitem{Tk} S.~Takeuchi, Modulated instability in five-dimensional U(1) charged AdS black hole with $R^2$ term, JHEP 01 (2012) 160, arXiv:1108.2064.
+\end{thebibliography}
+\end{document}

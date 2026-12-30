@@ -1,0 +1,42 @@
+name: Checks
+on:
+  push:
+    paths: ['programs/**', '.github/workflows/checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# run_and_check.sh requires exactly one RESULT line in the whole output of a program, the line "RESULT ALL CHECKS PASSED",
+# and stops if the program ends with an error or if the word FAILED occurs. A control run passes only if the false statement is rejected.
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash -eo pipefail {0}
+        working-directory: programs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Identities, exact fractions at random values, with controls
+        run: |
+          pip install sympy==1.14.0
+          ./run_and_check.sh python3 identities.py
+      - name: Libraries for the other programs (mpmath 1.4.1 is newer than sympy 1.14.0 asks for, so this comes second)
+        run: pip install -r requirements.txt
+      - name: Absence of growth, program 1 (interval arithmetic), and its control
+        run: |
+          ./run_and_check.sh python3 certify.py
+          ./run_and_check.sh python3 certify.py control
+      - name: Growth (exact fractions, interval arithmetic), and its control
+        run: |
+          ./run_and_check.sh python3 growth.py
+          ./run_and_check.sh python3 growth.py control
+      - name: Program 2 (Arb), absence of growth and growth, and its control
+        run: |
+          ./run_and_check.sh python3 certify_arb.py
+          ./run_and_check.sh python3 certify_arb.py control
+      - name: Table 1, floating point, an illustration
+        run: ./run_and_check.sh python3 counts.py
