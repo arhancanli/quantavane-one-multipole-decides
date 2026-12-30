@@ -24,7 +24,7 @@ So the count is ordered exactly when 1/T is convex. This means that the squared 
 | D | 10 | ψ − ψ²/100 + 1/20 | extremal and close to it | l = 2 | l = 3, 4 |
 | E | 5 | ψ − ψ²/50 + 5 | extremal and close to it | l = 2, 3 | l = 4 to 29 |
 
-In all of them T and 1/T are convex, all squared speeds are positive outside the horizon and there are no ghosts. A, B, D, E are Gauss–Bonnet gravity with a negative coupling and a negative cosmological constant; C is asymptotically flat. For large holes the lowest multipole that violates the near-horizon bound is as large as we like (Proposition 12). For a small positive cosmological constant example C persists (Corollary 9).
+In all of them T and 1/T are convex, all squared speeds are positive outside the horizon and there are no ghosts. A, B, D, E are Gauss–Bonnet gravity with a negative coupling and a negative cosmological constant; C is asymptotically flat, with a negative cubic coupling; its curvature is singular inside the horizon, near r = 0.89. For large holes the lowest multipole that violates the near-horizon bound is as large as we like (Proposition 12). For a small positive cosmological constant example C persists (Corollary 9).
 
 ## What is not shown
 - Statements about single modes of the linearised equations. No decay rates, no growth rates, nothing non-linear.
